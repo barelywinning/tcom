@@ -5,7 +5,7 @@
       "page": "home"
     },
     "title": "TechFusionGulf | ICT & Industrial Technology Solutions Oman",
-    "description": "Enterprise networking, industrial automation and engineering solutions in Oman, including PLANET Technology and Norden products."
+    "description": "Enterprise networking, industrial automation and engineering solutions in Oman, including PLANET Technology and Avalon Networks products."
   },
   {
     "path": "about.html",
@@ -56,12 +56,12 @@
     "description": "Explore PLANET network switches, industrial Ethernet, PoE and industrial automation products through TechFusionGulf in Oman."
   },
   {
-    "path": "norden.html",
+    "path": "avalon.html",
     "dataset": {
-      "page": "norden"
+      "page": "avalon"
     },
-    "title": "Norden Communication Oman | Cabling & Surveillance | TFG",
-    "description": "Explore Norden surveillance, structured cabling, AV, power and data centre infrastructure in Oman."
+    "title": "Avalon Networks Oman | Cabling, Fiber & Racks | TFG",
+    "description": "Explore Avalon Networks structured cabling, fiber optics, racks and cabinets in Oman."
   },
   {
     "path": "solutions/ict.html",

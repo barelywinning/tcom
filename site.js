@@ -24,7 +24,7 @@
     }
   });
 
-function initNordenCatalogue() {
+function initAvalonCatalogue() {
   const search = document.querySelector("#norden-search");
   const filter = document.querySelector("#norden-category-filter");
   const grid = document.querySelector("#norden-product-grid");
@@ -64,6 +64,6 @@ function initNordenCatalogue() {
 }
 
 
-if (["norden","planet"].includes(document.body.dataset.page)) initNordenCatalogue();
+if (["avalon","planet"].includes(document.body.dataset.page)) initAvalonCatalogue();
 const form=document.getElementById("enquiry-form");if(form){const p=new URLSearchParams(location.search),f=form.elements,status=document.getElementById("enquiry-status");if([...f.topic.options].some(o=>o.value===p.get("topic")))f.topic.value=p.get("topic");f.product.value=(p.get("product")||"").slice(0,300);form.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(form);if(d.get("_gotcha"))return;const endpoint=form.dataset.endpoint;if(endpoint){try{const r=await fetch(endpoint,{method:"POST",body:d,headers:{Accept:"application/json"}});if(!r.ok)throw Error("Failed");status.textContent="Thank you. Your enquiry has been submitted.";form.reset()}catch{status.textContent="Could not submit. Please email sales@techfusiongulf.com."}return}const lines=[...d].filter(([k,v])=>k!=="_gotcha"&&v).map(([k,v])=>k+": "+v);location.href="mailto:sales@techfusiongulf.com?subject="+encodeURIComponent("TFG enquiry: "+d.get("topic"))+"&body="+encodeURIComponent(lines.join("\n"));status.textContent="Your email application should open. Send the message there to complete your enquiry.";});}
 })();
