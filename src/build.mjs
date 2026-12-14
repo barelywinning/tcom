@@ -139,7 +139,7 @@ function renderHome() {
     <section class="section norden-home-feature"><div class="container norden-feature-grid">
       <div class="norden-feature-categories" aria-label="Avalon product categories">
         <figure class="norden-feature-image">
-          <img src="assets/avalon/avalon-rack.webp" alt="Network rack with color-coded Ethernet patch cables" width="320" height="166" loading="lazy" decoding="async">
+          <img src="assets/avalon/avalon-hero.png" alt="Enterprise network rack with organized color-coded structured cabling" width="1024" height="1024" loading="lazy" decoding="async">
           <figcaption><span>PASSIVE NETWORK INFRASTRUCTURE</span><strong>Connect. Organise. Scale.</strong></figcaption>
         </figure>
         <a href="avalon.html#catalogue"><span>01</span><strong>Structured cabling</strong><b>↗</b></a>
