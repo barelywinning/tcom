@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "npm run build && node src/export.mjs",
+  "buildCommand": "npm run build && node src/export.mjs && node src/render-social.mjs",
   "outputDirectory": "public"
 }
