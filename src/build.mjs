@@ -37,9 +37,14 @@ function renderHeader() {
             </div>
           </details>
           ${navLink("industries.html", "Industries", active === "industries")}
-          ${navLink("planet.html", "PLANET", active === "planet")}
-          ${navLink("avalon.html", "Avalon", active === "avalon")}
-          ${navLink("norden.html", "Norden", active === "norden")}
+          <details class="nav-dropdown product-dropdown">
+            <summary${["planet","avalon","norden"].includes(active) ? ' class="nav-current"' : ""}>Products</summary>
+            <div class="dropdown-panel">
+              ${navLink("planet.html", "PLANET", active === "planet")}
+              ${navLink("avalon.html", "Avalon", active === "avalon")}
+              ${navLink("norden.html", "Norden", active === "norden")}
+            </div>
+          </details>
           ${navLink("experience.html", "Experience", active === "experience")}
           ${navLink("about.html", "About", active === "about")}
           ${navLink("contact.html", "Contact", active === "contact")}

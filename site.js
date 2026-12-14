@@ -8,6 +8,20 @@
     menuButton.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation");
     nav.classList.toggle("is-open", !expanded);
   });
+  const dropdowns = [...nav.querySelectorAll(".nav-dropdown")];
+  dropdowns.forEach(dropdown => {
+    dropdown.addEventListener("toggle", () => {
+      if (dropdown.open) dropdowns.forEach(other => { if (other !== dropdown) other.open = false; });
+    });
+  });
+  document.addEventListener("click", event => {
+    dropdowns.forEach(dropdown => { if (dropdown.open && !dropdown.contains(event.target)) dropdown.open = false; });
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const open = dropdowns.find(dropdown => dropdown.open);
+    if (open) { open.open = false; if (!nav.classList.contains("is-open")) open.querySelector("summary").focus(); }
+  });
   nav.addEventListener("click", event => {
     if (event.target.closest("a") && window.matchMedia("(max-width: 900px)").matches) {
       menuButton.setAttribute("aria-expanded", "false");

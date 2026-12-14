@@ -563,3 +563,7 @@ body[data-page="planet"] .planet-image-unavailable { min-height: 160px; display:
 body[data-page="planet"] .planet-image-unavailable::after { content: 'Product image unavailable'; color: var(--accent-dark); font-size: 13px; }
 
 .enquiry-form{display:grid;gap:18px;margin-top:24px}.enquiry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.enquiry-form label{display:grid;gap:7px;font-weight:600}.enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:4px}.enquiry-form .button{justify-self:start;cursor:pointer}.enquiry-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.enquiry-form :focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:650px){.enquiry-fields{grid-template-columns:1fr}}
+/* Product navigation uses the shared Solutions disclosure styling. */
+.nav-dropdown summary.nav-current { color: var(--accent-dark); }
+.product-dropdown .dropdown-panel { min-width: 160px; }
+@media (max-width: 900px) { .product-dropdown .dropdown-panel { min-width: 0; } }
