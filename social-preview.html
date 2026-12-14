@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TFG | Social preview</title><link rel="stylesheet" href="styles.css"><style>
+body{padding:32px 20px}main{max-width:1200px;margin:auto}canvas{display:block;width:100%;height:auto;border:1px solid var(--line)}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px}.controls p{margin:0;font-size:14px;color:var(--muted)}button:disabled{opacity:.5}
+</style></head><body><main><canvas id="banner" width="1200" height="630" aria-label="TechFusionGulf social sharing banner"></canvas><div class="controls"><button class="button" id="save" disabled>Save 1200 × 630 PNG</button><p id="status" role="status">Loading original logo and website fonts…</p></div></main>
+<script>
+(async()=>{
+const c=document.getElementById('banner'),g=c.getContext('2d'),status=document.getElementById('status'),save=document.getElementById('save');
+const css=getComputedStyle(document.documentElement),color=k=>css.getPropertyValue(k).trim();
+const logo=new Image();logo.src='assets/brand/tfg-logo.png';
+try{
+await Promise.all([logo.decode(),document.fonts.load('800 38px Manrope'),document.fonts.load('600 76px Manrope'),document.fonts.load('500 30px "DM Sans"'),document.fonts.load('700 19px "DM Sans"')]);
+if(![...document.fonts].some(f=>f.family.includes('Manrope')&&f.status==='loaded')||![...document.fonts].some(f=>f.family.includes('DM Sans')&&f.status==='loaded'))throw Error('Website fonts not loaded');
+const rect=(x,y,w,h,fill)=>{g.fillStyle=fill;g.fillRect(x,y,w,h)};
+const text=(s,x,y,font,fill)=>{g.font=font;g.fillStyle=fill;g.textBaseline='alphabetic';g.fillText(s,x,y)};
+rect(0,0,1200,630,color('--paper'));rect(0,0,14,630,color('--accent'));rect(58,154,1084,370,'#E8D5C5');
+const lh=100,lw=logo.naturalWidth/ logo.naturalHeight*lh;g.drawImage(logo,64,28,lw,lh);
+text('TechFusionGulf',64+lw+19,77,'800 38px Manrope',color('--accent'));
+text('Muscat, GCC and Beyond',64+lw+20,110,'700 19px "DM Sans"',color('--accent'));
+rect(93,187,35,3,color('--accent'));
+text('VALUE-ADDED DISTRIBUTION',143,195,'700 19px "DM Sans"',color('--accent'));
+text('Technology.',91,285,'600 76px Manrope',color('--ink'));
+text('Infrastructure.',91,367,'600 76px Manrope',color('--ink'));
+text('Engineering.',91,449,'600 76px Manrope',color('--accent'));
+text('Value-Added Distribution & Technology Solutions',94,497,'500 30px "DM Sans"',color('--ink'));
+rect(58,559,1084,1,color('--line'));
+text('techfusiongulf.com',64,597,'700 24px "DM Sans"',color('--accent'));
+save.disabled=false;status.textContent='Original website logo and fonts loaded. Export at full resolution.';
+save.onclick=()=>c.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tfg-social-preview.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},'image/png');
+}catch(e){status.textContent='Could not load original logo or website fonts. Reload while connected to the internet. '+e.message}
+})();
+</script></body></html>
