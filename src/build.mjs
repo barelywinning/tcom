@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from "node:fs";
-function renderPage(dataset,data){const {solutions,avalonCategories,avalonProductFamilies,planetCategories,planetProductFamilies,industryGroups,industrialPastOrganizations,enterprisePastOrganizations,solutionDivisions}=data;const document={body:{dataset}};
+function renderPage(dataset,data){const {solutions,nordenCategories,nordenProductFamilies,avalonCategories,avalonProductFamilies,planetCategories,planetProductFamilies,industryGroups,industrialPastOrganizations,enterprisePastOrganizations,solutionDivisions}=data;const document={body:{dataset}};
 function isSolutionPage() {
   return document.body.dataset.page === "solution";
 }
@@ -39,6 +39,7 @@ function renderHeader() {
           ${navLink("industries.html", "Industries", active === "industries")}
           ${navLink("planet.html", "PLANET", active === "planet")}
           ${navLink("avalon.html", "Avalon", active === "avalon")}
+          ${navLink("norden.html", "Norden", active === "norden")}
           ${navLink("experience.html", "Experience", active === "experience")}
           ${navLink("about.html", "About", active === "about")}
           ${navLink("contact.html", "Contact", active === "contact")}
@@ -66,6 +67,7 @@ function renderFooter() {
             <a href="${basePath()}industries.html">Industries</a>
             <a href="${basePath()}planet.html">PLANET products</a>
             <a href="${basePath()}avalon.html">Avalon products</a>
+            <a href="${basePath()}norden.html">Norden products</a>
             <a href="${basePath()}experience.html">Experience</a>
           </div>
           <div class="footer-column"><strong>Company</strong>
@@ -145,6 +147,24 @@ function renderHome() {
         <h2>Avalon products.<br>Through TechFusionGulf.</h2>
         <p class="body-copy">Explore Avalon Networks copper cabling, fiber optic connectivity, racks and cabinets through TechFusionGulf in Oman.</p>
         <a class="text-link" href="avalon.html">Explore the Avalon catalogue →</a>
+      </div>
+    </div></section>
+    <section class="section norden-home-feature"><div class="container norden-feature-grid">
+      <div class="norden-feature-copy">
+        <span class="eyebrow section-kicker">Authorized distribution portfolio · Oman</span>
+        <h2>Norden products.<br>Through TechFusionGulf.</h2>
+        <p class="body-copy">Explore Norden's portfolio of surveillance, connectivity, professional AV, power and building technology products available through TechFusionGulf in Oman.</p>
+        <a class="text-link" href="norden.html">Explore the Norden catalogue →</a>
+      </div>
+      <div class="norden-feature-categories" aria-label="Norden product categories">
+        <figure class="norden-feature-image">
+          <img src="assets/norden/Norden-Communication-cctv-camera.jpg" alt="Norden surveillance cameras designed to protect connected spaces" width="1920" height="1080" loading="lazy" decoding="async">
+          <figcaption><span>SECURITY SYSTEMS</span><strong>See more. Secure more.</strong></figcaption>
+        </figure>
+        <a href="norden.html#catalogue"><span>01</span><strong>Surveillance systems</strong><b>↗</b></a>
+        <a href="norden.html#catalogue"><span>02</span><strong>Cabling solutions</strong><b>↗</b></a>
+        <a href="norden.html#catalogue"><span>03</span><strong>Pro AV &amp; communications</strong><b>↗</b></a>
+        <a href="norden.html#catalogue"><span>04</span><strong>Power &amp; infrastructure</strong><b>↗</b></a>
       </div>
     </div></section>
     <section class="section section-compact"><div class="container">
@@ -355,6 +375,75 @@ function renderAvalon() {
     ${ctaBand("Avalon product enquiries", "Looking for a particular product or specification?", "contact.html?topic=Avalon", "Enquire with TFG")}`;
 }
 
+function renderNorden() {
+  const portfolioHighlights = [
+    { title: "Intelligent surveillance", image: "Norden-Communication-cctv-camera.jpg", alt: "Norden CCTV camera products" },
+    { title: "Critical power", image: "Norden-Communication-ups.jpg", alt: "Norden uninterruptible power supply products" },
+    { title: "Data centre cabinets", image: "Norden-Floor-Stand-Cabinet.webp", alt: "Norden floor-standing network cabinet" },
+    { title: "Structured cabling", image: "Structured-Cabling-Solutions-from-Norden-Communication.png", alt: "Norden structured cabling and network connectivity products" }
+  ];
+  const categoryCards = nordenCategories.map((category, index) => `
+    <a class="norden-category-card" href="#catalogue" data-category-link="${category.id}">
+      <span class="card-index">${String(index + 1).padStart(2, "0")}</span>
+      <h3>${category.title}</h3>
+      <p>${category.description}</p>
+      <span class="card-arrow">Explore products →</span>
+    </a>`).join("");
+  const productCards = nordenProductFamilies.map(product => {
+    const category = nordenCategories.find(item => item.id === product.category);
+    return `
+      <article class="norden-product-card" data-category="${product.category}" data-search="${(product.title + " " + product.description + " " + category.title).toLowerCase()}">
+        <span class="norden-product-category">${category.title}</span>
+        <h3>${product.title}</h3>
+        <p>${product.description}</p>
+        <a class="text-link" href="${basePath()}contact.html?topic=Norden&amp;product=${encodeURIComponent(product.title)}">Enquire about this product →</a>
+      </article>`;
+  }).join("");
+  return `${hero("Norden · Authorized distributor in Oman", "Norden technology, through TechFusionGulf.", "Explore Norden's portfolio of products across surveillance, cabling, professional AV, power, access control, fire safety and data-centre infrastructure.", `<strong>Product enquiries</strong>Contact TechFusionGulf for product information, model-specific specifications, datasheets and quotation requests in Oman.`)}
+    <section class="section section-compact"><div class="container">
+      <div class="norden-intro-panel">
+        <span class="eyebrow section-kicker">Norden at TechFusionGulf</span>
+        <h2>Technology for connected, secure and operational environments.</h2>
+        <p class="body-copy">TechFusionGulf is an authorized distributor of Norden products in Oman. Browse the product families below and contact our team for model selection, current documentation, availability and quotations.</p>
+        <a class="button" href="${basePath()}contact.html?topic=Norden">Enquire about Norden <span aria-hidden="true">↗</span></a>
+      </div>
+    </div></section>
+    <section class="section section-compact"><div class="container">
+      <div class="section-heading"><div><span class="eyebrow section-kicker">Norden portfolio</span><h2>A closer look at selected product ranges.</h2></div><p>Explore selected product ranges and send your enquiry directly to TechFusionGulf.</p></div>
+      <div class="norden-portfolio-grid">${portfolioHighlights.map(item => `
+        <figure class="norden-portfolio-card">
+          <div class="norden-portfolio-image">
+            <img src="${basePath()}assets/norden/${item.image}" alt="${item.alt}" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span>${item.title}</span><span class="norden-portfolio-label">Enquire through TechFusionGulf</span></figcaption>
+        </figure>`).join("")}</div>
+      <p class="company-note">Product imagery: Norden Communication.</p>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="section-heading"><div><span class="eyebrow section-kicker">Product portfolio</span><h2>Explore by category.</h2></div><p>Browse the main product areas within Norden's portfolio. Select a category to view its product families.</p></div>
+      <div class="norden-category-grid">${categoryCards}</div>
+    </div></section>
+    <section class="section section-compact" id="catalogue"><div class="container">
+      <div class="section-heading"><div><span class="eyebrow section-kicker">Norden catalogue</span><h2>Browse product families.</h2></div><p>Use the search and category filter to find a product family, then send an enquiry directly to TechFusionGulf.</p></div>
+      <div class="norden-catalogue-controls">
+        <label class="norden-search-label" for="norden-search">Search catalogue
+          <input id="norden-search" type="search" placeholder="Search products or categories" autocomplete="off">
+        </label>
+        <label class="norden-filter-label" for="norden-category-filter">Category
+          <select id="norden-category-filter">
+            <option value="all">All categories</option>
+            ${nordenCategories.map(category => `<option value="${category.id}">${category.title}</option>`).join("")}
+          </select>
+        </label>
+      </div>
+      <p class="norden-results-count" id="norden-results-count" aria-live="polite">${nordenProductFamilies.length} product families</p>
+      <div class="norden-product-grid" id="norden-product-grid">${productCards}</div>
+      <p class="norden-empty-state" id="norden-empty-state" hidden>No product families match that search. Try another term or category.</p>
+      <p class="company-note">This catalogue presents product families, not a live stock list. Exact models, technical specifications, datasheets, compatibility and availability are confirmed against current Norden documentation for each enquiry.</p>
+    </div></section>
+    ${ctaBand("Norden product enquiries", "Looking for a particular product or specification?", "contact.html?topic=Norden", "Enquire with TFG")}`;
+}
+
 function renderPlanet() {
   const portfolioHighlights = [
   {
@@ -442,7 +531,7 @@ function renderPlanet() {
 
 function renderContact(){return `${hero("Contact","Start with a conversation.","Share a project, service or technology enquiry with TechFusionGulf.")}
 <section class="section"><div class="container contact-grid"><div class="contact-details"><span class="eyebrow section-kicker">Reach TechFusionGulf</span><h2>Tell us about your requirement.</h2>
-<form id="enquiry-form" class="enquiry-form" method="post"><div class="enquiry-fields"><label>Name<input name="name" autocomplete="name" required></label><label>Organisation<input name="organisation" autocomplete="organization" required></label><label>Business email<input name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label><label>Nature of enquiry<select name="nature"><option>Request a quotation</option><option>Technical assistance</option><option>Project requirement</option><option>Business partnership</option></select></label><label>Topic<select name="topic"><option>Technology &amp; Infrastructure</option><option>Industrial</option><option>Engineering</option><option>Building &amp; Digital</option><option>PLANET</option><option>Avalon</option><option>Other</option></select></label></div><label>Product / model (optional)<input name="product"></label><label>Message<textarea name="message" rows="5" required placeholder="Model numbers, quantities, specifications or project requirements"></textarea></label><div class="enquiry-trap" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button type="submit" class="button">Prepare enquiry ↗</button><p role="status" aria-live="polite" id="enquiry-status">Send your enquiry using your email application.</p><noscript><p>Please use the email address alongside this form if JavaScript is disabled.</p></noscript></form></div><aside class="contact-card"><strong>Business Enquiries</strong><a href="mailto:sales@techfusiongulf.com">sales@techfusiongulf.com</a><p>Muscat, Sultanate of Oman.</p><p>For BOQs, RFQs and technical specifications, attach your files when emailing us.</p></aside></div></section>`;}
+<form id="enquiry-form" class="enquiry-form" method="post"><div class="enquiry-fields"><label>Name<input name="name" autocomplete="name" required></label><label>Organisation<input name="organisation" autocomplete="organization" required></label><label>Business email<input name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label><label>Nature of enquiry<select name="nature"><option>Request a quotation</option><option>Technical assistance</option><option>Project requirement</option><option>Business partnership</option></select></label><label>Topic<select name="topic"><option>Technology &amp; Infrastructure</option><option>Industrial</option><option>Engineering</option><option>Building &amp; Digital</option><option>PLANET</option><option>Avalon</option><option>Norden</option><option>Other</option></select></label></div><label>Product / model (optional)<input name="product"></label><label>Message<textarea name="message" rows="5" required placeholder="Model numbers, quantities, specifications or project requirements"></textarea></label><div class="enquiry-trap" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button type="submit" class="button">Prepare enquiry ↗</button><p role="status" aria-live="polite" id="enquiry-status">Send your enquiry using your email application.</p><noscript><p>Please use the email address alongside this form if JavaScript is disabled.</p></noscript></form></div><aside class="contact-card"><strong>Business Enquiries</strong><a href="mailto:sales@techfusiongulf.com">sales@techfusiongulf.com</a><p>Muscat, Sultanate of Oman.</p><p>For BOQs, RFQs and technical specifications, attach your files when emailing us.</p></aside></div></section>`;}
 const pages = {
   home: renderHome,
   solutions: renderSolutions,
@@ -452,6 +541,7 @@ const pages = {
   about: renderAbout,
   planet: renderPlanet,
   avalon: renderAvalon,
+  norden: renderNorden,
   contact: renderContact
 };
 

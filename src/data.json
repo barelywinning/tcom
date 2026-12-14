@@ -767,5 +767,204 @@
       "title": "Rack accessories",
       "description": "PDUs, fans, shelves, rails and cable organisers."
     }
+  ],
+  "nordenCategories": [
+    {
+      "id": "surveillance",
+      "title": "Surveillance Systems",
+      "description": "Cameras, recording and video surveillance infrastructure."
+    },
+    {
+      "id": "cabling",
+      "title": "Cabling Solutions",
+      "description": "Copper and fibre connectivity, cabinets, racks and cabling infrastructure."
+    },
+    {
+      "id": "pro-av",
+      "title": "Pro AV Solutions",
+      "description": "Professional audio, video, conferencing, displays and AVoIP."
+    },
+    {
+      "id": "power",
+      "title": "Power Solutions",
+      "description": "Power continuity and conversion products, including UPS and solar inverters."
+    },
+    {
+      "id": "access-control",
+      "title": "Access Control Systems",
+      "description": "Biometric controllers, access panels and readers."
+    },
+    {
+      "id": "fire-alarm",
+      "title": "Fire Alarm Systems",
+      "description": "Fire alarm panels, detectors, modules and associated cabling."
+    },
+    {
+      "id": "data-centres",
+      "title": "Data Centres",
+      "description": "Racks, containment, infrastructure management and cooling."
+    },
+    {
+      "id": "lenexa",
+      "title": "Lenexa",
+      "description": "AI-enabled video management and analytics solutions."
+    }
+  ],
+  "nordenProductFamilies": [
+    {
+      "category": "surveillance",
+      "title": "Thermal Cameras",
+      "description": "Thermal imaging options for specialist surveillance requirements."
+    },
+    {
+      "category": "surveillance",
+      "title": "PTZ Cameras",
+      "description": "Pan, tilt and zoom cameras for flexible area coverage."
+    },
+    {
+      "category": "surveillance",
+      "title": "Dome Cameras",
+      "description": "Dome-format cameras for indoor and outdoor surveillance."
+    },
+    {
+      "category": "surveillance",
+      "title": "Bullet Cameras",
+      "description": "Bullet-format cameras for perimeter and general surveillance."
+    },
+    {
+      "category": "surveillance",
+      "title": "Explosion-proof Cameras",
+      "description": "Specialist camera options for demanding hazardous environments."
+    },
+    {
+      "category": "surveillance",
+      "title": "Body-worn Cameras",
+      "description": "Wearable video capture for mobile personnel."
+    },
+    {
+      "category": "surveillance",
+      "title": "Vehicle Cameras",
+      "description": "Video surveillance options for vehicle applications."
+    },
+    {
+      "category": "surveillance",
+      "title": "Network Video Recorders",
+      "description": "Recording and management hardware for video surveillance systems."
+    },
+    {
+      "category": "cabling",
+      "title": "Copper Cabling",
+      "description": "Structured copper cabling products for network connectivity."
+    },
+    {
+      "category": "cabling",
+      "title": "Fibre-optic Cabling",
+      "description": "Fibre connectivity products for data and communications networks."
+    },
+    {
+      "category": "cabling",
+      "title": "Network Cabinets & Racks",
+      "description": "Enclosures and rack infrastructure for network equipment."
+    },
+    {
+      "category": "cabling",
+      "title": "Power Distribution Units",
+      "description": "Rack-level power distribution products."
+    },
+    {
+      "category": "cabling",
+      "title": "Fire-resistant Cables",
+      "description": "Cable options for fire and life-safety system installations."
+    },
+    {
+      "category": "pro-av",
+      "title": "Public Address & Voice Alarm",
+      "description": "PA and PAVA systems for communication and emergency announcements."
+    },
+    {
+      "category": "pro-av",
+      "title": "Audio Conferencing",
+      "description": "Audio solutions for meeting and collaboration spaces."
+    },
+    {
+      "category": "pro-av",
+      "title": "Professional Displays",
+      "description": "Display solutions for commercial and collaboration environments."
+    },
+    {
+      "category": "pro-av",
+      "title": "Audio-Video over IP",
+      "description": "Network-based distribution of professional audio and video."
+    },
+    {
+      "category": "power",
+      "title": "Uninterruptible Power Supplies",
+      "description": "UPS products for continuity of critical electrical loads."
+    },
+    {
+      "category": "power",
+      "title": "Solar Inverters",
+      "description": "Power conversion products for solar installations."
+    },
+    {
+      "category": "access-control",
+      "title": "Biometric Controllers",
+      "description": "Biometric access control hardware."
+    },
+    {
+      "category": "access-control",
+      "title": "Access Control Panels",
+      "description": "Control panels for electronic access management."
+    },
+    {
+      "category": "access-control",
+      "title": "Access Readers",
+      "description": "Reader devices for credential-based entry systems."
+    },
+    {
+      "category": "fire-alarm",
+      "title": "Fire Alarm Panels",
+      "description": "Control and indication panels for fire detection systems."
+    },
+    {
+      "category": "fire-alarm",
+      "title": "Fire Detectors",
+      "description": "Detection devices for fire alarm installations."
+    },
+    {
+      "category": "fire-alarm",
+      "title": "Fire Alarm Modules",
+      "description": "Modules and interface components for fire alarm systems."
+    },
+    {
+      "category": "data-centres",
+      "title": "Data Centre Cabinets",
+      "description": "Cabinet infrastructure for data centre environments."
+    },
+    {
+      "category": "data-centres",
+      "title": "Containment Systems",
+      "description": "Containment solutions for organised data centre infrastructure."
+    },
+    {
+      "category": "data-centres",
+      "title": "Data Centre Infrastructure Management",
+      "description": "DCIM tools for monitoring and managing data centre infrastructure."
+    },
+    {
+      "category": "data-centres",
+      "title": "Precision Cooling",
+      "description": "Cooling solutions for data centre environments."
+    },
+    {
+      "category": "lenexa",
+      "title": "Video Management Software",
+      "description": "Video management software for surveillance environments."
+    },
+    {
+      "category": "lenexa",
+      "title": "Video Analytics",
+      "description": "AI-enabled video analytics capabilities."
+    }
   ]
 }
